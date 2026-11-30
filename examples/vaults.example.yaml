@@ -1,0 +1,25 @@
+# Example obsidian-brain-mcp config. Copy it to the default location and edit the paths:
+#   macOS/Linux: ~/.config/obsidian-brain-mcp/vaults.yaml
+#   Windows:     %APPDATA%\obsidian-brain-mcp\vaults.yaml
+# Or point to it with --config <file> or the OBSIDIAN_BRAIN_CONFIG environment variable.
+# Keep your real config OUT of this repository: it contains paths on your machine.
+vaults:
+  - name: work-notes
+    path: ~/Obsidian/Work Notes
+    # Tells agents when to pick this vault; be specific.
+    description: >
+      Software engineering notes: tools, frameworks, articles, design decisions and repos.
+    # Served by get_vault_guide so agents learn the vault's own conventions. (These are the defaults.)
+    guide_files: [CLAUDE.md, AGENTS.md, index.md]
+    # Its most recent lines are shown with the guide (default log.md; null to disable).
+    log_file: log.md
+    # Readable but never writable (globs relative to the vault root).
+    readonly: ["raw/**"]
+    # Extra paths hidden from the server. .obsidian, .git and .trash are always hidden.
+    ignore: []
+
+  - name: research
+    path: ~/Obsidian/Research
+    description: >
+      Research papers and course notes, organised by topic.
+    readonly: ["sources/**"]

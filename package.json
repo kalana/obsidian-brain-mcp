@@ -1,0 +1,66 @@
+{
+  "name": "obsidian-brain-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local stdio MCP server that lets AI agents read and navigate Obsidian vaults (plain markdown folders) as a knowledge graph, following each vault's own instructions.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "obsidian",
+    "markdown",
+    "knowledge-graph",
+    "second-brain",
+    "llm",
+    "ai-agents",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://github.com/kalana/obsidian-brain-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/kalana/obsidian-brain-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kalana/obsidian-brain-mcp.git"
+  },
+  "license": "MIT",
+  "author": "Kalana Wijethunga",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/index.js",
+  "bin": {
+    "obsidian-brain-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "picomatch": "^4.0.7",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "@types/picomatch": "^4.0.3",
+    "eslint": "^10.14.0",
+    "prettier": "^3.10.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0"
+  }
+}

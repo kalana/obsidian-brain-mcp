@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test / coverage
+coverage/
+.vitest/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local-only files (never committed)
+# - .local/ holds private notes and plans (e.g. .local/PLAN.md)
+# - real vault configs: keep yours at ~/.config/obsidian-brain-mcp/vaults.yaml;
+#   if you put one in the repo for testing, these patterns keep it out of git
+.local/
+vaults.yaml
+vaults.local.yaml
+*.local.yaml
+.env
+.env.*
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Claude Code per-machine settings
+.claude/settings.local.json

@@ -1,0 +1,3 @@
+- **[2024-01-03] ingest | Gamma** — added entity
+- **[2024-01-02] ingest | Beta** — added concept
+- **[2024-01-01] note | Created vault**
