@@ -1,4 +1,12 @@
-import { cpSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -83,4 +91,19 @@ export async function connectClient(config: Config): Promise<Client> {
   const client = new Client({ name: "test", version: "0.0.0" });
   await Promise.all([createServer(config).connect(serverT), client.connect(clientT)]);
   return client;
+}
+
+/**
+ * True when the filesystem holding `dir` ignores letter case (default on macOS and Windows,
+ * not on Linux). Tests that rely on case-insensitive lookups should branch on this.
+ */
+export function isCaseInsensitiveFs(dir: string): boolean {
+  const name = `.case-probe-${process.pid}`;
+  const probe = path.join(dir, name);
+  writeFileSync(probe, "");
+  try {
+    return existsSync(path.join(dir, name.toUpperCase()));
+  } finally {
+    rmSync(probe, { force: true });
+  }
 }

@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { makeFixtureVault } from "../../test/helpers.js";
+import { isCaseInsensitiveFs, makeFixtureVault } from "../../test/helpers.js";
 import { LinkIndex } from "./link-index.js";
 import { findOrphans, type OrphanDeps } from "./orphans.js";
 import { countLinks, matchesKind, type LinkCounts, type OrphanKind } from "./orphans-io.js";
@@ -53,9 +53,10 @@ describe("findOrphans workflow", () => {
     expect(match.mock.calls[0]![1]).toBe("no_inbound");
   });
 
-  it("restricts the examined notes to a folder (case-insensitively)", () => {
+  it("restricts the examined notes to a folder (case-insensitively where the FS is)", () => {
     const { deps, count } = fakeDeps();
-    const r = findOrphans(fx.vault, { folder: "WIKI/entities" }, deps);
+    const folder = isCaseInsensitiveFs(fx.vault.path) ? "WIKI/entities" : "wiki/entities";
+    const r = findOrphans(fx.vault, { folder }, deps);
     expect(r.examined).toBe(3);
     const asked = count.mock.calls.map((c) => c[1] as string).sort();
     expect(asked).toEqual([

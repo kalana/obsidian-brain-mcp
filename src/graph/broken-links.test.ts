@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { makeFixtureVault } from "../../test/helpers.js";
+import { isCaseInsensitiveFs, makeFixtureVault } from "../../test/helpers.js";
 import { findBrokenLinks, type BrokenLinkDeps } from "./broken-links.js";
 import { attachContext, collectBrokenLinks, type BrokenLink } from "./broken-links-io.js";
 import { LinkIndex } from "./link-index.js";
@@ -42,7 +42,8 @@ describe("findBrokenLinks workflow", () => {
     const { deps, collect } = fakeDeps([]);
     expect(findBrokenLinks(fx.vault, {}, deps).examined).toBe(15);
     expect(collect.mock.calls[0]![1]).toBe("");
-    const r = findBrokenLinks(fx.vault, { folder: "WIKI/entities" }, deps);
+    const folder = isCaseInsensitiveFs(fx.vault.path) ? "WIKI/entities" : "wiki/entities";
+    const r = findBrokenLinks(fx.vault, { folder }, deps);
     expect(collect.mock.calls[1]![1]).toBe("wiki/entities/");
     expect(r.examined).toBe(3);
   });
