@@ -8,3 +8,4 @@ export * from "./read.js";
 export * from "./guide-io.js";
 export * from "./guide.js";
 export * from "./folder.js";
+export * from "./tags.js";
