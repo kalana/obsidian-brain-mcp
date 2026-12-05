@@ -6,6 +6,7 @@ import { registerGetLinks } from "./tools/get-links.js";
 import { registerGetNeighbors } from "./tools/get-neighbors.js";
 import { registerGetVaultGuide } from "./tools/get-vault-guide.js";
 import { registerListNotes } from "./tools/list-notes.js";
+import { registerListTags } from "./tools/list-tags.js";
 import { registerReadNote } from "./tools/read-note.js";
 import { registerListVaults } from "./tools/list-vaults.js";
 import { SERVER_NAME, getVersion } from "./version.js";
@@ -25,6 +26,7 @@ export function createServer(config: Config): McpServer {
 
   registerListVaults(server, config);
   registerListNotes(server, config);
+  registerListTags(server, config);
   registerReadNote(server, config);
   registerGetVaultGuide(server, config);
   registerGetLinks(server, config);

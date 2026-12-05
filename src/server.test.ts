@@ -41,6 +41,7 @@ describe("server (in-memory)", () => {
       "get_neighbors",
       "get_vault_guide",
       "list_notes",
+      "list_tags",
       "list_vaults",
       "ping",
       "read_note",

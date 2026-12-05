@@ -17,12 +17,12 @@ High-level direction. Concrete work is tracked in
 - Vault registry and YAML config
 - Path-safety layer
 - Note parser (frontmatter, headings, wikilinks, tags)
-- Read tools: `list_vaults`, `list_notes`, `read_note`, `get_vault_guide`
+- Read tools: `list_vaults`, `list_notes`, `list_tags`, `read_note`, `get_vault_guide`
 - Graph tools: `get_links`, `get_neighbors`, `find_orphans`, `find_broken_links`
 
 ## Next
 
-1. **Frontmatter queries** — `query_notes` (field equals / contains / exists) and `list_tags`.
+1. **Frontmatter queries** — `query_notes` (field equals / contains / exists).
 2. **Search** — BM25 keyword search across one or all vaults, with snippets; performance budget
    for vaults of ~5k notes.
 3. **Write tools** — atomic writes with content-hash conflict detection: `create_note`,
