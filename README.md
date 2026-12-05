@@ -49,6 +49,7 @@ reading list) and each keeps its own rules.
 | `list_vaults`       | Lists configured vaults with their descriptions, note counts and guide files.                                                                         |
 | `get_vault_guide`   | Returns the vault's own instructions (`CLAUDE.md`, `AGENTS.md`, `index.md`) and the latest lines of `log.md`. Agents should call this before writing. |
 | `list_notes`        | Lists notes, filtered by folder, glob, tag or modified time; paginated.                                                                               |
+| `list_tags`         | Lists tags with the number of notes using each one, most used first; paginated.                                                                       |
 | `read_note`         | Reads a note by path or by name: frontmatter, body, headings, links, tags, hash. Can return a single section.                                         |
 | `get_links`         | Outgoing links and backlinks of a note, with the line each link appears on.                                                                           |
 | `get_neighbors`     | Notes within N link-hops of a note (depth and size capped).                                                                                           |
